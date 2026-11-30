@@ -52,6 +52,7 @@ in
     pkgs._1password-gui
     pkgs.spotify
     pkgs.gcc
+    pkgs.drawio
 
     (pkgs.anki.withAddons [
       pkgs.ankiAddons.anki-connect
