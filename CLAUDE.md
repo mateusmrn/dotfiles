@@ -22,13 +22,21 @@ points at it. Editing a file nothing references changes nothing.
 - `nix/home-desktop.nix` — desktop-only: Hyprland/Quickshell config files, Alacritty, rofi,
   hyprlock, hyprpaper, Firefox (policies, forced extensions, bookmarks), Anki (with add-ons
   built from source), Obsidian, cursor theme, screenshot/clipboard tooling.
-- `nix/hardware-configuration.nix` and `nix/flake.lock` are per-machine and generated at
-  install time, not tracked on this branch; `install.sh` can commit them to a per-host
-  backup branch. `hardware-configuration.nix` is the *only* thing declaring `fileSystems`
-  and `swapDevices` — `install.sh` generates it from the live `/mnt` mounts (no
-  `--no-filesystems`), so it is machine-specific and never portable between hosts. It is
-  always regenerated, overwriting any committed copy; there is deliberately no option to
-  reuse one, since a stale copy only ever produces an unbootable system.
+- `nix/auto-commit.nix` — the `services.dotfilesAutoCommit` module (imported by `flake.nix`):
+  an activation script that, on `nixos-rebuild switch` only, runs `git add -A` in `~/dotfiles`,
+  commits as `Auto-commit after nixos-rebuild switch (<ISO timestamp>)` and pushes `HEAD` to this
+  machine's backup branch. It ships inert (`enable = false`, `branch = ""`); `install.sh` `sed`s
+  those two defaults into place for the host being installed and commits the result — so the copy
+  tracked here is *this* desktop's (`enable = true`, `branch = "nixos-desktop"`), and the file's
+  own header comment describes the pristine state rather than what you are reading.
+- `nix/hardware-configuration.nix`, `nix/flake.lock` and `nix/auto-commit.nix` are the per-machine
+  files, generated or rewritten at install time. They *are* tracked here, holding this desktop's
+  copies, because `install.sh`'s backup-branch step committed them to the branch that became
+  `main`. `hardware-configuration.nix` is the *only* thing declaring `fileSystems` and
+  `swapDevices` — `install.sh` generates it from the live `/mnt` mounts (no `--no-filesystems`),
+  so it is machine-specific and never portable between hosts. It is always regenerated,
+  overwriting any committed copy; there is deliberately no option to reuse one, since a stale
+  copy only ever produces an unbootable system.
 
 There is no disko. Partitioning, formatting and mounting are manual steps done before
 `install.sh` runs; the script only verifies that `/mnt` and `/mnt/boot` are mountpoints and
@@ -71,14 +79,23 @@ Still kept, deliberately, wired to nothing in the flake:
 
 ## Branches
 
-- `nixos-migration` (current) — the NixOS rewrite; the only branch this file describes.
-- `desktop` — the Arch + Hyprland machine this grew out of; the nix work branched off it and it
-  now only receives automated `[YYYY-MM-DD_HH:MM] updating packages list` commits from the old
-  pacman hook.
-- `main` — a much older Arch + i3/polybar state, diverged since Aug 2025.
-- Per-host branches created by `install.sh` carry that machine's generated nix files.
+- `main` (current) — the live NixOS config, and the branch this file describes. The rewrite
+  landed here through `Merge branch 'nixos-desktop'`, so `main` is no longer the older Arch +
+  i3/polybar state that earlier revisions of this file warned about.
+- `nixos-desktop` — this desktop's per-host backup branch, and the push target of
+  `services.dotfilesAutoCommit`. `main`, `origin/main` and `origin/nixos-desktop` all sit on the
+  same commit (as of 2026-12-03), so working on `main` here keeps both in step.
+- `arch-laptop` — per-host branch for a non-NixOS laptop (last touched 2026-10-31). A machine
+  like that installs the standalone `homeConfigurations.mateus` output, not the NixOS one.
+- The `nixos-migration` and `desktop` branches that earlier revisions of this file described no
+  longer exist, locally or on the remote.
+- `install.sh` never switches branches — it installs whatever is checked out. Its backup-branch
+  step creates or reuses a per-host branch and commits that machine's files to it.
 
 ## Conventions
 
 - Never append `Co-Authored-By` trailers to commit messages (see `.claude/CLAUDE.md`).
-- `[YYYY-MM-DD_HH:MM] updating packages list` commits are automated, not manual work.
+- `Auto-commit after nixos-rebuild switch (<ISO timestamp>)` commits are automated, written by
+  `services.dotfilesAutoCommit` on every switch, not manual work. They dominate the recent log.
+- `[YYYY-MM-DD_HH:MM] updating packages list` commits are the older automated kind, from the
+  Arch-era pacman hook; they only appear deeper in `main`'s history.

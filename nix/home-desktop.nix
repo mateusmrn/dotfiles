@@ -68,12 +68,12 @@ in
       }))
       (pkgs.anki-utils.buildAnkiAddon (finalAttrs: {
         pname = "ace";
-        version = "0.1.2";
+        version = "0.2.0";
         src = pkgs.fetchzip {
           url = "https://github.com/mateusmrn/ace/releases/download/v${finalAttrs.version}/ace-${finalAttrs.version}.ankiaddon";
           extension = "zip";
           stripRoot = false;
-          hash = "sha256-1W44qplSN9DWgfYmx+Ac468ybwhf1Hk7q1ozeKRvTMo=";
+          hash = "sha256-IfipI/s527cKIiN1XiE4iVCwaXpClSVWTk3d4aS+fbM=";
         };
       }))
     ])
