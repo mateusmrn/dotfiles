@@ -53,6 +53,7 @@ in
     pkgs.spotify
     pkgs.gcc
     pkgs.drawio
+    pkgs.discord
 
     (pkgs.anki.withAddons [
       pkgs.ankiAddons.anki-connect
