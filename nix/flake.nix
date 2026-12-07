@@ -160,9 +160,21 @@
               qt.platformTheme = null;
               environment.variables.QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
               # Breeze rather than adwaita-dark so the widget style and the
-              # Breeze Dark palette KColorSchemeManager applies agree; this
-              # also installs the share/color-schemes files it reads.
-              qt.style = "breeze";
+              # Breeze Dark palette KColorSchemeManager applies agree; the
+              # package also ships the share/color-schemes files it reads. It
+              # goes in environment.systemPackages below rather than through
+              # `qt.style = "breeze"`, which is only that same package plus a
+              # session-wide QT_STYLE_OVERRIDE=breeze -- and the QML half of
+              # KDE's KCMs resolves that value as a QtQuick Controls style
+              # name. No such style exists, so every QML KCM died with
+              # `module "breeze" is not installed`, the Bluetooth one
+              # included; QT_QUICK_CONTROLS_STYLE does not take precedence
+              # over it, so the variable itself has to go. Nothing is lost for
+              # KDE apps: dolphin, okular and kcmshell6 all apply Breeze
+              # themselves via KStyleManager. Non-KDE Qt apps don't -- Anki
+              # falls back to Fusion -- but that costs nothing but the widget
+              # drawing: the dark palette comes from the portal platform theme
+              # pinned above, not from the style, and is identical either way.
 
               # Only the GTK portal implements org.freedesktop.impl.portal.Settings;
               # naming it explicitly avoids xdg-desktop-portal's "first available
@@ -210,6 +222,7 @@
               virtualisation.docker.enable = true;
 
               environment.systemPackages = [
+                pkgs.kdePackages.breeze
                 pkgs.kdePackages.bluedevil
                 pkgs.kdePackages.kcmutils
                 pkgs.kdePackages.bluez-qt
