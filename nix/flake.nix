@@ -232,6 +232,7 @@
                 pkgs.less
                 pkgs.openssh
                 pkgs.ripgrep
+                pkgs.xxd
               ];
 
               users.users.mateus = {
