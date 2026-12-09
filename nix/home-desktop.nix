@@ -54,6 +54,7 @@ in
     pkgs.gcc
     pkgs.drawio
     pkgs.discord
+    pkgs.readest
 
     (pkgs.anki.withAddons [
       pkgs.ankiAddons.anki-connect
