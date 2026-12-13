@@ -113,6 +113,12 @@
                     runHook postInstall
                   '';
                 })
+
+                # Not in nixpkgs; the .ttf lives in this repo under ../fonts.
+                (pkgs.runCommandNoCC "century-schoolbook" { } ''
+                  install -Dm644 -t "$out/share/fonts/truetype" \
+                    ${../fonts/century-schoolbook}/*.ttf
+                '')
               ];
 
               programs.fish.enable = true;
