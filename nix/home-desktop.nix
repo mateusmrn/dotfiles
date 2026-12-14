@@ -56,6 +56,7 @@ in
     pkgs.discord
     pkgs.readest
     pkgs.vlc
+    pkgs.google-chrome
 
     (pkgs.anki.withAddons [
       pkgs.ankiAddons.anki-connect
