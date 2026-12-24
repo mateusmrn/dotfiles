@@ -112,6 +112,20 @@
     enable = true;
     settings.includeCoAuthoredBy = false;
     skills = ../.claude/skills;
+    # Upgrade claude-code alone, ahead of nixpkgs. The nixos-26.05 branch is
+    # frozen at 2.1.223 (built 2026-08-05) and release branches only take
+    # backports, so `nix flake update` can never move it -- too old for remote
+    # control, among other things. nixpkgs master has the current version.
+    # The derivation reads its version + per-platform binary checksum from a
+    # `manifest` argument, so overriding that is the whole fix. Refresh with:
+    #   curl -fsSL "https://downloads.claude.ai/claude-code-releases/$(curl -fsSL https://downloads.claude.ai/claude-code-releases/latest)/manifest.json" \
+    #     -o ~/dotfiles/nix/claude-code-manifest.json
+    # then `git add` it -- flake eval only sees tracked files. Use the plain
+    # manifest.json, not master's manifest.zst.json: 26.05's derivation wants
+    # the uncompressed `claude` binary. Drop this once 26.11 lands.
+    package = pkgs.claude-code.override {
+      manifest = builtins.fromJSON (builtins.readFile ./claude-code-manifest.json);
+    };
   };
 
   programs.fish = {
