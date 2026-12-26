@@ -50,7 +50,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         font.family: "Anthrosevka Mono"
         font.pixelSize: 11
-        color: root.paused ? "#f5a623" : "#5ec1eb"
+        color: root.paused ? "#f5a623" : "#f0717c"
 
         text: {
             const h = Math.floor(root.elapsedSec / 3600);

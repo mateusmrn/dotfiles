@@ -4,7 +4,7 @@ let
   # hyprpaper's settings are rendered by toHyprconf, whose scalar leaves go
   # through generators.mkValueStringDefault, which aborts on a path value.
   # hyprlock.conf gets the same string substituted into it below.
-  wallpaper = "${../wallpapers/a_ship_in_the_water.jpg}";
+  wallpaper = "${../wallpapers/crimson_eye.png}";
 in
 {
   home.pointerCursor = {
@@ -132,32 +132,32 @@ in
 
       colors = {
         primary = {
-          background = "#11293c";
-          foreground = "#eaf4fa";
+          background = "#160c0e";
+          foreground = "#f0e4e0";
         };
         cursor = {
-          text = "#11293c";
-          cursor = "#19b6ee";
+          text = "#160c0e";
+          cursor = "#e5344a";
         };
         normal = {
-          black = "#0a1f2e";
-          red = "#ff5a5f";
-          green = "#4ddba0";
-          yellow = "#ffd23f";
-          blue = "#0098e3";
-          magenta = "#b983e0";
-          cyan = "#19b6ee";
-          white = "#6f93a8";
+          black = "#0b0607";
+          red = "#e5344a";
+          green = "#8fb573";
+          yellow = "#e8b45a";
+          blue = "#8a94c8";
+          magenta = "#c77ba8";
+          cyan = "#8fb5ae";
+          white = "#a9878a";
         };
         bright = {
-          black = "#16324a";
+          black = "#6b474c";
           red = "#ff7b7f";
-          green = "#6de8bc";
-          yellow = "#ffdc6b";
-          blue = "#5ec1eb";
-          magenta = "#d1a6ec";
-          cyan = "#5ec1eb";
-          white = "#eaf4fa";
+          green = "#abcb92";
+          yellow = "#f2cc85";
+          blue = "#a9b2de";
+          magenta = "#dda3c4";
+          cyan = "#aed0c9";
+          white = "#f0e4e0";
         };
       };
     };

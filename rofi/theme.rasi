@@ -1,12 +1,12 @@
 * {
-    bg:          #0a1f2ee0;
-    surface:     #11293ce0;
-    surface-alt: #16324aff;
-    border:      #5ec1eb29;
-    cyan:        #19b6eeff;
-    yellow:      #ffd23fff;
-    text:        #eaf4faff;
-    text-muted:  #6f93a8ff;
+    bg:          #0b0607e0;
+    surface:     #160c0ee0;
+    surface-alt: #321a1eff;
+    border:      #f0717c29;
+    accent:      #e5344aff;
+    yellow:      #e8b45aff;
+    text:        #f0e4e0ff;
+    text-muted:  #a9878aff;
 
     background-color: transparent;
     text-color: @text;
@@ -38,7 +38,7 @@ inputbar {
 
 prompt {
     background-color: transparent;
-    text-color: @cyan;
+    text-color: @accent;
 }
 
 entry {
@@ -66,8 +66,8 @@ element {
 }
 
 element selected {
-    background-color: @cyan;
-    text-color: #06202cff;
+    background-color: @accent;
+    text-color: #1a0508ff;
 }
 
 element-icon {

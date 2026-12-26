@@ -16,14 +16,14 @@ ColumnLayout {
             Layout.fillWidth: true
             font.family: "Anthrosevka Mono"
             font.pixelSize: 12
-            color: "#eaf4fa"
+            color: "#f0e4e0"
             text: label
         }
 
         Text {
             font.family: "Anthrosevka Mono"
             font.pixelSize: 12
-            color: "#6f93a8"
+            color: "#a9878a"
             text: value
         }
     }
@@ -31,7 +31,7 @@ ColumnLayout {
     Text {
         visible: device.length > 0
         font.pixelSize: 10
-        color: "#6f93a8"
+        color: "#a9878a"
         opacity: 0.75
         text: device
     }
@@ -40,7 +40,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: 5
         radius: 999
-        color: "#16324a"
+        color: "#321a1e"
 
         Rectangle {
             anchors.left: parent.left
@@ -48,7 +48,7 @@ ColumnLayout {
             anchors.bottom: parent.bottom
             radius: parent.radius
             width: parent.width * Math.min(1, Math.max(0, percent / 100))
-            color: "#19b6ee"
+            color: "#e5344a"
         }
     }
 }

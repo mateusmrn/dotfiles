@@ -122,9 +122,9 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         radius: 15
-        color: "#e011293c"
+        color: "#e0160c0e"
         border.width: 1
-        border.color: "#295ec1eb"
+        border.color: "#29f0717c"
 
         ColumnLayout {
             id: column
@@ -142,7 +142,7 @@ PopupWindow {
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 13
                     font.bold: true
-                    color: "#eaf4fa"
+                    color: "#f0e4e0"
                     text: {
                         if (root.connectionType === "wifi") return "Wi-Fi";
                         if (root.connectionType === "ethernet") return "Ethernet";
@@ -153,7 +153,7 @@ PopupWindow {
                 Text {
                     visible: root.connectionType !== "none"
                     font.pixelSize: 11
-                    color: "#6f93a8"
+                    color: "#a9878a"
                     text: root.connectionType === "wifi" && root.ssid ? root.ssid : root.iface
                 }
             }
@@ -162,7 +162,7 @@ PopupWindow {
                 Layout.fillWidth: true
                 visible: root.connectionType !== "none"
                 implicitHeight: 1
-                color: "#295ec1eb"
+                color: "#29f0717c"
             }
 
             ColumnLayout {
@@ -172,33 +172,33 @@ PopupWindow {
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#6f93a8"; text: "IP Address" }
-                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#eaf4fa"; text: root.ipAddress }
+                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#a9878a"; text: "IP Address" }
+                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#f0e4e0"; text: root.ipAddress }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
                     visible: root.connectionType === "wifi" && root.signal_ !== ""
-                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#6f93a8"; text: "Signal" }
-                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#eaf4fa"; text: root.signal_ + "%" }
+                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#a9878a"; text: "Signal" }
+                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#f0e4e0"; text: root.signal_ + "%" }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#6f93a8"; text: "Link Speed" }
-                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#eaf4fa"; text: root.speed }
+                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#a9878a"; text: "Link Speed" }
+                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#f0e4e0"; text: root.speed }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#6f93a8"; text: "Download" }
-                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#eaf4fa"; text: root.downloadRate }
+                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#a9878a"; text: "Download" }
+                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#f0e4e0"; text: root.downloadRate }
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#6f93a8"; text: "Upload" }
-                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#eaf4fa"; text: root.uploadRate }
+                    Text { Layout.fillWidth: true; font.pixelSize: 12; color: "#a9878a"; text: "Upload" }
+                    Text { font.family: "Anthrosevka Mono"; font.pixelSize: 12; color: "#f0e4e0"; text: root.uploadRate }
                 }
             }
         }

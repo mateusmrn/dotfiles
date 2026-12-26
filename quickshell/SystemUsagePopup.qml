@@ -141,9 +141,9 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         radius: 15
-        color: "#e011293c"
+        color: "#e0160c0e"
         border.width: 1
-        border.color: "#295ec1eb"
+        border.color: "#29f0717c"
 
         ColumnLayout {
             id: column

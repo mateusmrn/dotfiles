@@ -73,9 +73,9 @@ PanelWindow {
         id: content
         anchors.fill: parent
         radius: 16
-        color: "#e011293c"
+        color: "#e0160c0e"
         border.width: 1
-        border.color: "#295ec1eb"
+        border.color: "#29f0717c"
         transform: Translate { id: slideTransform }
 
         Row {
@@ -92,7 +92,7 @@ PanelWindow {
                     width: 46
                     height: 46
                     radius: 12
-                    color: "#16324a"
+                    color: "#321a1e"
 
                     Image {
                         anchors.centerIn: parent
@@ -110,16 +110,16 @@ PanelWindow {
                         anchors.right: parent.right
                         anchors.topMargin: -5
                         anchors.rightMargin: -5
-                        color: "#11293c"
+                        color: "#160c0e"
                         border.width: 1
-                        border.color: "#295ec1eb"
+                        border.color: "#29f0717c"
 
                         Text {
                             anchors.centerIn: parent
                             text: modelData.key
                             font.family: "Anthrosevka Mono"
                             font.pixelSize: 9
-                            color: "#6f93a8"
+                            color: "#a9878a"
                         }
                     }
 
@@ -131,7 +131,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: -7
-                        color: "#19b6ee"
+                        color: "#e5344a"
                     }
                 }
             }

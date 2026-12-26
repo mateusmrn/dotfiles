@@ -91,9 +91,9 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         radius: 15
-        color: "#e011293c"
+        color: "#e0160c0e"
         border.width: 1
-        border.color: "#295ec1eb"
+        border.color: "#29f0717c"
 
         ColumnLayout {
             id: column
@@ -107,7 +107,7 @@ PopupWindow {
                 Layout.fillWidth: true
                 Layout.preferredHeight: width
                 radius: 10
-                color: "#16324a"
+                color: "#321a1e"
                 clip: true
 
                 Image {
@@ -127,7 +127,7 @@ PopupWindow {
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 13
                     font.bold: true
-                    color: "#eaf4fa"
+                    color: "#f0e4e0"
                     elide: Text.ElideRight
                     text: root.title
                 }
@@ -135,7 +135,7 @@ PopupWindow {
                 Text {
                     Layout.fillWidth: true
                     font.pixelSize: 12
-                    color: "#6f93a8"
+                    color: "#a9878a"
                     elide: Text.ElideRight
                     text: root.artist
                 }
@@ -151,7 +151,7 @@ PopupWindow {
                     implicitWidth: 30
                     implicitHeight: 30
                     radius: 8
-                    color: prevHover.hovered ? "#16324a" : "transparent"
+                    color: prevHover.hovered ? "#321a1e" : "transparent"
 
                     Image {
                         anchors.centerIn: parent
@@ -169,7 +169,7 @@ PopupWindow {
                     implicitWidth: 34
                     implicitHeight: 34
                     radius: 17
-                    color: playHover.hovered ? "#16324a" : "transparent"
+                    color: playHover.hovered ? "#321a1e" : "transparent"
 
                     Image {
                         anchors.centerIn: parent
@@ -187,7 +187,7 @@ PopupWindow {
                     implicitWidth: 30
                     implicitHeight: 30
                     radius: 8
-                    color: nextHover.hovered ? "#16324a" : "transparent"
+                    color: nextHover.hovered ? "#321a1e" : "transparent"
 
                     Image {
                         anchors.centerIn: parent

@@ -12,7 +12,7 @@ RowLayout {
 
     Text {
         Layout.alignment: Qt.AlignVCenter
-        color: "#eaf4fa"
+        color: "#f0e4e0"
         font.family: "Anthrosevka Mono"
         font.pixelSize: 15
         text: Qt.formatDateTime(clock.date, "hh:mm")
@@ -20,7 +20,7 @@ RowLayout {
 
     Text {
         Layout.alignment: Qt.AlignVCenter
-        color: "#6f93a8"
+        color: "#a9878a"
         font.family: "Anthrosevka Mono"
         font.pixelSize: 12
         text: Qt.formatDateTime(clock.date, "ddd, MMM d")

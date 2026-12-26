@@ -150,9 +150,9 @@ end)
 hl.config({
     general = {
         col = {
-            -- active: full-strength cyan accent; inactive: statusbar's subtle border
-            active_border = "rgba(19b6eee6)",
-            inactive_border = "rgba(5ec1eb29)",
+            -- active: full-strength crimson accent; inactive: statusbar's subtle border
+            active_border = "rgba(e5344ae6)",
+            inactive_border = "rgba(f0717c29)",
         },
     },
     input = {
