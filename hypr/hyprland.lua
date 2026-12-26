@@ -29,6 +29,9 @@ hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(launcher))
 -- lock screen
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 
+-- log out (exits Hyprland immediately, back to the greeter)
+hl.bind("SUPER + SHIFT + E", hl.dsp.exit())
+
 -- volume controls
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
