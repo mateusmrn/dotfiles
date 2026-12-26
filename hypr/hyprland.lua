@@ -10,7 +10,10 @@ hl.monitor({ output = "WAYLAND-1", disabled = true })
 
 -- autostart
 hl.on("hyprland.start", function()
-    hl.exec_cmd("unset HL_INITIAL_WORKSPACE_TOKEN; hyprpaper")
+    -- hand the session's environment to systemd, then start the session target
+    -- (declared in nix/home-desktop.nix), which launches hyprpaper. The stop
+    -- clears anything left over from a previous session.
+    hl.exec_cmd("systemctl --user import-environment DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP; systemctl --user stop hyprland-session.target; systemctl --user start hyprland-session.target")
     hl.exec_cmd("unset HL_INITIAL_WORKSPACE_TOKEN; quickshell")
 end)
 

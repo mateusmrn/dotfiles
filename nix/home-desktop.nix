@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 let
   # Store path of the shared wallpaper, as a string rather than a Nix path:
   # hyprpaper's settings are rendered by toHyprconf, whose scalar leaves go
@@ -45,10 +45,6 @@ in
     pkgs.kdePackages.okular
     pkgs.obsidian
     pkgs.quickshell
-    # services.hyprpaper only wires up a systemd unit (whose ExecStart is an
-    # absolute store path); the binary is not installed. hyprland.lua execs a
-    # bare `hyprpaper`, so it has to be on PATH.
-    pkgs.hyprpaper
     pkgs._1password-gui
     pkgs.spotify
     pkgs.gcc
@@ -199,9 +195,18 @@ in
     };
   };
 
-  # hyprland.lua already execs hyprpaper itself on "hyprland.start"; prevent the
-  # module's own systemd user service from also autostarting it.
-  systemd.user.services.hyprpaper.Install.WantedBy = lib.mkForce [ ];
+  # graphical-session.target refuses manual starts, so hyprland.lua starts this
+  # target on "hyprland.start" to pull it in. That is what launches hyprpaper as
+  # a systemd user service, letting a rebuild restart it when its config (and
+  # so the wallpaper) changes. Don't also exec hyprpaper from hyprland.lua.
+  systemd.user.targets.hyprland-session = {
+    Unit = {
+      Description = "Hyprland compositor session";
+      BindsTo = [ "graphical-session.target" ];
+      Wants = [ "graphical-session-pre.target" ];
+      After = [ "graphical-session-pre.target" ];
+    };
+  };
 
   programs.firefox = {
     enable = true;
