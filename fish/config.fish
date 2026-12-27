@@ -12,22 +12,14 @@ abbr -a gcam git commit -a -m \"
 abbr -a gco git checkout
 abbr -a gl git log
 
-abbr -a ngmo nest g mo
-abbr -a ngco nest g co
-abbr -a ngpr nest g pr
-
-abbr -a lz lazydocker
-
 abbr -a tls tmux ls
 abbr -a ta tmux a
 
-abbr -a npmc npm run commit
-
 abbr -a hr hyprctl
 
-abbr -a czc cz commit
-
 abbr -a cl claude
+
+abbr -a st switch-theme
 
 # aliases
 alias v nvim
