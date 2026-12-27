@@ -4,6 +4,8 @@ function switch-theme
 
   echo $theme_names
 
+  echo $(string join '|' $theme_names)
+
   set -l choice $(string join '|' $theme_names | rofi -dmenu -sep '|' -no-custom)
 
   echo $choice
