@@ -58,7 +58,8 @@ one the theme doesn't define. So don't hardcode colors in `hypr/`, `quickshell/`
 `tmux/`, and don't expect those files to run straight from the repo. Neovim's colors live in
 `nvim/lua/themes/`. `themes/refresh-nvim.sh` runs when the Neovim config changes, because Neovim
 caches compiled Lua by size and mtime and misses same-length edits in the Nix store. The
-`retheme-wallpaper` skill covers creating and switching themes.
+`retheme-wallpaper` skill covers creating and switching themes, and `themes/README.md` documents
+the color roles — keep it in sync when they change.
 
 ## Config files the modules point at
 

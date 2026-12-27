@@ -36,16 +36,9 @@ theme to `themes/<name>.nix` and change its values. Keep every name, since the
 build fails if a config uses a color that the theme lacks. Colors are six hex
 digits without `#`.
 
-| Name | Used for |
-|---|---|
-| `bg` | deepest background, tinted toward the image's hue |
-| `surface` | terminal, bar and popup background |
-| `raised` | hover, slider tracks |
-| `accent` | cursor, active border, sliders, selection |
-| `accentSoft` | mostly translucent, for borders |
-| `text`, `muted` | main and secondary text |
-| `onAccent` | text on top of the accent |
-| `recording`, `attention` | status signals; keep them distinct from the accent |
+`themes/README.md` lists every color role and what uses it; read it before choosing
+values, and update it if you add or repurpose a role. Tint `bg`, `surface` and
+`raised` toward the image's hue.
 
 Raw image colors are often too dark or dull for text. Keep the hue and adjust the
 lightness, then run `scripts/check_theme.py ~/dotfiles/themes/<name>.nix`.

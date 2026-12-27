@@ -16,7 +16,7 @@ The rest of the repo (`hypr/`, `quickshell/`, `rofi/`, `fish/`, `tmux/`, `nvim/`
 holds the actual config files those home-manager modules point at.
 
 `themes/` holds one file per color theme. To switch, change `active` in `themes/default.nix` and
-rebuild.
+rebuild. See [`themes/README.md`](themes/README.md) for the color roles and how to add a theme.
 
 ## Installing on a new machine
 
