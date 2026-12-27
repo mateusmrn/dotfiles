@@ -1,7 +1,12 @@
 function switch-theme
   if not fish_is_root_user
-    set_color -f white -b red
+    set_color -f red --bold
     echo "This script must be run as root!"
     set_color normal
   end
+
+  set -l themes_dir $DOTFILES/themes
+  set -l theme_files $(find $DOTFILES/themes -name "*.nix" -not -name "default.nix")
+
+  echo $theme_files
 end
