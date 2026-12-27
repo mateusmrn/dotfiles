@@ -48,6 +48,18 @@ reason.
 Flake evaluation only sees git-tracked content, which is why `install.sh` runs `git add -A`
 before `nixos-install`. A brand-new file won't be picked up until it's at least staged.
 
+## Themes
+
+`themes/<name>.nix` holds one theme: colors, ANSI palette, wallpaper, Neovim theme name and
+tmux accent. The `active` line in `themes/default.nix` picks the one in use; both home-manager
+modules import that file. The configs contain placeholders (`@accent@`, `@normal.red@`,
+`@wallpaper@`...) that `renderFile`/`renderDir` fill in at build time, and the build fails on
+one the theme doesn't define. So don't hardcode colors in `hypr/`, `quickshell/`, `rofi/` or
+`tmux/`, and don't expect those files to run straight from the repo. Neovim's colors live in
+`nvim/lua/themes/`. `themes/refresh-nvim.sh` runs when the Neovim config changes, because Neovim
+caches compiled Lua by size and mtime and misses same-length edits in the Nix store. The
+`retheme-wallpaper` skill covers creating and switching themes.
+
 ## Config files the modules point at
 
 - `hypr/` — `hyprland.lua` (Hyprland's Lua config and its `hl` API, not the stock
@@ -57,9 +69,9 @@ before `nixos-install`. A brand-new file won't be picked up until it's at least 
   stopwatch, dock, and a popup per module.
 - `fish/` — `config.fish` is inlined as `shellInit`; `fish/functions/` is symlinked as-is.
 - `tmux/.tmux.conf` — read in as `extraConfig`; plugins come from `pkgs.tmuxPlugins`, not TPM.
-- `nvim/` — NvChad-based config, whole directory symlinked.
+- `nvim/` — NvChad-based config, whole directory rendered into the store and symlinked.
 - `rofi/theme.rasi` — the rofi theme (its settings are declared in Nix).
-- `wallpapers/` — referenced as a Nix path from `services.hyprpaper.settings`, so it's copied
+- `wallpapers/` — referenced as a Nix path from each theme file, so the active one is copied
   into the store rather than needing to exist elsewhere on disk.
 
 ## Arch-era leftovers

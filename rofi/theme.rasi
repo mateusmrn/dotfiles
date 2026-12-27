@@ -1,12 +1,12 @@
 * {
-    bg:          #0b0607e0;
-    surface:     #160c0ee0;
-    surface-alt: #321a1eff;
-    border:      #f0717c29;
-    accent:      #e5344aff;
-    yellow:      #e8b45aff;
-    text:        #f0e4e0ff;
-    text-muted:  #a9878aff;
+    bg:          #@bg@e0;
+    surface:     #@surface@e0;
+    surface-alt: #@raised@ff;
+    border:      #@accentSoft@29;
+    accent:      #@accent@ff;
+    yellow:      #@normal.yellow@ff;
+    text:        #@text@ff;
+    text-muted:  #@muted@ff;
 
     background-color: transparent;
     text-color: @text;
@@ -67,7 +67,7 @@ element {
 
 element selected {
     background-color: @accent;
-    text-color: #1a0508ff;
+    text-color: #@onAccent@ff;
 }
 
 element-icon {

@@ -28,7 +28,7 @@ Row {
         height: 8
         radius: 4
         anchors.verticalCenter: parent.verticalCenter
-        color: "#ff5a5f"
+        color: "#@recording@"
 
         SequentialAnimation on opacity {
             running: root.recording
@@ -42,7 +42,7 @@ Row {
         anchors.verticalCenter: parent.verticalCenter
         font.family: "Anthrosevka Mono"
         font.pixelSize: 11
-        color: "#ff5a5f"
+        color: "#@recording@"
         text: "REC"
     }
 }

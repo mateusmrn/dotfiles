@@ -20,14 +20,14 @@ Row {
             width: 22
             height: 22
             radius: 7
-            color: modelData.active ? "#e5344a" : "transparent"
+            color: modelData.active ? "#@accent@" : "transparent"
 
             Text {
                 anchors.centerIn: parent
                 text: modelData.id
                 font.pixelSize: 12
                 font.family: "Anthrosevka Mono"
-                color: modelData.active ? "#1a0508" : "#a9878a"
+                color: modelData.active ? "#@onAccent@" : "#@muted@"
             }
 
             TapHandler {

@@ -30,9 +30,9 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         radius: 15
-        color: "#e0160c0e"
+        color: "#e0@surface@"
         border.width: 1
-        border.color: "#29f0717c"
+        border.color: "#29@accentSoft@"
 
         ColumnLayout {
             id: column
@@ -50,7 +50,7 @@ PopupWindow {
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 13
                     font.bold: true
-                    color: "#f0e4e0"
+                    color: "#@text@"
                     text: "Bluetooth"
                 }
 
@@ -60,8 +60,8 @@ PopupWindow {
                     height: 20
                     radius: 999
                     color: (Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled)
-                        ? "#59e5344a"
-                        : "#321a1e"
+                        ? "#59@accent@"
+                        : "#@raised@"
 
                     Rectangle {
                         width: 16
@@ -69,7 +69,7 @@ PopupWindow {
                         radius: 8
                         y: 2
                         x: (Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled) ? 16 : 2
-                        color: (Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled) ? "#e5344a" : "#a9878a"
+                        color: (Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled) ? "#@accent@" : "#@muted@"
 
                         Behavior on x {
                             NumberAnimation { duration: 120 }
@@ -88,7 +88,7 @@ PopupWindow {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 1
-                color: "#29f0717c"
+                color: "#29@accentSoft@"
             }
 
             ColumnLayout {
@@ -106,7 +106,7 @@ PopupWindow {
                     visible: pairedRepeater.count === 0
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 12
-                    color: "#a9878a"
+                    color: "#@muted@"
                     text: "No paired devices"
                 }
 
@@ -122,7 +122,7 @@ PopupWindow {
                         Layout.fillWidth: true
                         implicitHeight: label.implicitHeight + 10
                         radius: 7
-                        color: itemHover.hovered ? "#321a1e" : "transparent"
+                        color: itemHover.hovered ? "#@raised@" : "transparent"
 
                         RowLayout {
                             anchors.left: parent.left
@@ -138,7 +138,7 @@ PopupWindow {
                                 font.family: "Anthrosevka Mono"
                                 font.pixelSize: 12
                                 elide: Text.ElideRight
-                                color: modelData.connected ? "#e5344a" : "#f0e4e0"
+                                color: modelData.connected ? "#@accent@" : "#@text@"
                                 text: modelData.name || modelData.deviceName
                             }
 
@@ -147,7 +147,7 @@ PopupWindow {
                                 visible: modelData.connected && modelData.batteryAvailable
                                 font.family: "Anthrosevka Mono"
                                 font.pixelSize: 11
-                                color: "#a9878a"
+                                color: "#@muted@"
                                 text: Math.round(modelData.battery * 100) + "%"
                             }
 
@@ -155,7 +155,7 @@ PopupWindow {
                                 Layout.alignment: Qt.AlignVCenter
                                 visible: modelData.connected
                                 font.pixelSize: 15
-                                color: "#e5344a"
+                                color: "#@accent@"
                                 text: "✓"
                             }
                         }
@@ -174,7 +174,7 @@ PopupWindow {
             Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 1
-                color: "#29f0717c"
+                color: "#29@accentSoft@"
             }
 
             Rectangle {
@@ -182,14 +182,14 @@ PopupWindow {
                 Layout.fillWidth: true
                 implicitHeight: manageDevicesLabel.implicitHeight + 10
                 radius: 7
-                color: manageDevicesHover.hovered ? "#321a1e" : "transparent"
+                color: manageDevicesHover.hovered ? "#@raised@" : "transparent"
 
                 Text {
                     id: manageDevicesLabel
                     anchors.centerIn: parent
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 12
-                    color: "#e5344a"
+                    color: "#@accent@"
                     text: "Manage devices"
                 }
 

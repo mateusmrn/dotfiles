@@ -1,4 +1,7 @@
 { config, pkgs, ... }:
+let
+  theme = import ../themes { inherit pkgs; };
+in
 {
   home.username = "mateus";
   home.homeDirectory = "/home/mateus";
@@ -77,7 +80,14 @@
 
   programs.home-manager.enable = true;
 
-  xdg.configFile."nvim".source = ../nvim;
+  xdg.configFile."nvim" = {
+    source = theme.renderDir "nvim-config" ../nvim;
+    onChange = ''
+      PATH="${config.programs.neovim.finalPackage}/bin:${pkgs.git}/bin:$PATH" \
+        ${pkgs.bash}/bin/bash ${../themes/refresh-nvim.sh} \
+        || echo "Neovim theme refresh failed; run ~/dotfiles/themes/refresh-nvim.sh" >&2
+    '';
+  };
   xdg.configFile."fish/functions".source = ../fish/functions;
 
   programs.git = {
@@ -147,7 +157,7 @@
   programs.tmux = {
     enable = true;
     keyMode = "vi";
-    extraConfig = builtins.readFile ../tmux/.tmux.conf;
+    extraConfig = theme.renderFile ../tmux/.tmux.conf;
     plugins = with pkgs.tmuxPlugins; [
       resurrect
       continuum

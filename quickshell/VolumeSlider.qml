@@ -37,7 +37,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         implicitHeight: 6
         radius: 3
-        color: "#321a1e"
+        color: "#@raised@"
 
         property var sink: Pipewire.defaultAudioSink
         property real level: (sink && sink.ready && sink.audio && !sink.audio.muted) ? sink.audio.volume : 0
@@ -48,14 +48,14 @@ RowLayout {
             anchors.bottom: parent.bottom
             radius: parent.radius
             width: parent.width * Math.min(1, volTrack.level)
-            color: "#e5344a"
+            color: "#@accent@"
         }
 
         Rectangle {
             width: 13
             height: 13
             radius: 7
-            color: "#f0e4e0"
+            color: "#@text@"
             anchors.verticalCenter: parent.verticalCenter
             x: parent.width * Math.min(1, volTrack.level) - width / 2
         }
@@ -82,7 +82,7 @@ RowLayout {
         Layout.alignment: Qt.AlignVCenter
         font.family: "Anthrosevka Mono"
         font.pixelSize: 12
-        color: "#a9878a"
+        color: "#@muted@"
 
         property var sink: Pipewire.defaultAudioSink
 

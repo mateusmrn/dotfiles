@@ -10,7 +10,7 @@ Rectangle {
     implicitWidth: volumeRow.implicitWidth + 18
     implicitHeight: volumeRow.implicitHeight + 10
     radius: 9
-    color: (hoverHandler.hovered || root.active) ? "#321a1e" : "transparent"
+    color: (hoverHandler.hovered || root.active) ? "#@raised@" : "transparent"
 
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink]
@@ -43,7 +43,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             font.family: "Anthrosevka Mono"
             font.pixelSize: 12
-            color: "#f0e4e0"
+            color: "#@text@"
 
             property var sink: Pipewire.defaultAudioSink
 

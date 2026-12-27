@@ -17,14 +17,14 @@ Row {
         height: 8
         radius: 4
         anchors.verticalCenter: parent.verticalCenter
-        color: "#e5344a"
+        color: "#@accent@"
     }
 
     Text {
         anchors.verticalCenter: parent.verticalCenter
         font.family: "Anthrosevka Mono"
         font.pixelSize: 11
-        color: "#e5344a"
+        color: "#@accent@"
         text: root.fullscreen ? "FULL" : "MAX"
     }
 }

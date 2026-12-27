@@ -30,9 +30,9 @@ ShellRoot {
                 id: bar
                 anchors.fill: parent
                 radius: 15
-                color: "#e0160c0e"
+                color: "#e0@surface@"
                 border.width: 1
-                border.color: "#29f0717c"
+                border.color: "#29@accentSoft@"
 
                 Workspaces {
                     id: workspaces

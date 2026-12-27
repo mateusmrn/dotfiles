@@ -9,7 +9,7 @@ Rectangle {
     implicitWidth: row.implicitWidth + 18
     implicitHeight: row.implicitHeight + 10
     radius: 9
-    color: hoverHandler.hovered ? "#321a1e" : "transparent"
+    color: hoverHandler.hovered ? "#@raised@" : "transparent"
 
     function shortName(code) {
         if (!code) return "--";
@@ -73,7 +73,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             font.family: "Anthrosevka Mono"
             font.pixelSize: 12
-            color: "#f0e4e0"
+            color: "#@text@"
             text: root.layoutText
         }
     }

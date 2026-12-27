@@ -18,7 +18,7 @@ ColumnLayout {
         Layout.fillWidth: true
         implicitHeight: headerRow.implicitHeight + 10
         radius: 8
-        color: headerHover.hovered ? "#321a1e" : "transparent"
+        color: headerHover.hovered ? "#@raised@" : "transparent"
 
         RowLayout {
             id: headerRow
@@ -42,7 +42,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
                 font.family: "Anthrosevka Mono"
                 font.pixelSize: 12
-                color: "#f0e4e0"
+                color: "#@text@"
                 elide: Text.ElideRight
                 text: root.currentLabel
             }
@@ -50,7 +50,7 @@ ColumnLayout {
             Text {
                 Layout.alignment: Qt.AlignVCenter
                 font.pixelSize: 11
-                color: "#a9878a"
+                color: "#@muted@"
                 text: root.listOpen ? "▲" : "▼"
             }
         }
@@ -78,7 +78,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 implicitHeight: itemLabel.implicitHeight + 10
                 radius: 7
-                color: itemHover.hovered ? "#321a1e" : "transparent"
+                color: itemHover.hovered ? "#@raised@" : "transparent"
 
                 Text {
                     id: itemLabel
@@ -90,7 +90,7 @@ ColumnLayout {
                     font.family: "Anthrosevka Mono"
                     font.pixelSize: 12
                     elide: Text.ElideRight
-                    color: (root.currentNode === modelData) ? "#e5344a" : "#f0e4e0"
+                    color: (root.currentNode === modelData) ? "#@accent@" : "#@text@"
                     text: modelData.description || modelData.nickname || modelData.name
                 }
 

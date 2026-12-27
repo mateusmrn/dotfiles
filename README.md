@@ -15,6 +15,9 @@ whatever is mounted at `/mnt`. User-level config is managed by
 The rest of the repo (`hypr/`, `quickshell/`, `rofi/`, `fish/`, `tmux/`, `nvim/`, `wallpapers/`)
 holds the actual config files those home-manager modules point at.
 
+`themes/` holds one file per color theme. To switch, change `active` in `themes/default.nix` and
+rebuild.
+
 ## Installing on a new machine
 
 1. Boot the [NixOS installer image](https://nixos.org/download/) (the minimal ISO is enough —

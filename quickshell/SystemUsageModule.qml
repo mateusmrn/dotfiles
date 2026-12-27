@@ -9,7 +9,7 @@ Rectangle {
     implicitWidth: icon.implicitWidth + 18
     implicitHeight: icon.implicitHeight + 10
     radius: 9
-    color: (hoverHandler.hovered || root.active) ? "#321a1e" : "transparent"
+    color: (hoverHandler.hovered || root.active) ? "#@raised@" : "transparent"
 
     Image {
         id: icon

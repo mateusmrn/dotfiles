@@ -6,7 +6,7 @@
 local M = {}
 
 M.base46 = {
-	theme = "crimson",
+	theme = "@nvimTheme@",
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },

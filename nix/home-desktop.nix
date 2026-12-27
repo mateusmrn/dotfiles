@@ -1,10 +1,9 @@
 { pkgs, ... }:
 let
-  # Store path of the shared wallpaper, as a string rather than a Nix path:
-  # hyprpaper's settings are rendered by toHyprconf, whose scalar leaves go
-  # through generators.mkValueStringDefault, which aborts on a path value.
-  # hyprlock.conf gets the same string substituted into it below.
-  wallpaper = "${../wallpapers/crimson_eye.png}";
+  theme = import ../themes { inherit pkgs; };
+  # Themes store bare hex digits; Alacritty wants a leading '#'.
+  hex = builtins.mapAttrs (_: color: "#${color}");
+  colors = hex theme.colors;
 in
 {
   home.pointerCursor = {
@@ -79,9 +78,9 @@ in
     ])
   ];
 
-  xdg.configFile."hypr/hyprland.lua".source = ../hypr/hyprland.lua;
+  xdg.configFile."hypr/hyprland.lua".text = theme.renderFile ../hypr/hyprland.lua;
   xdg.configFile."hypr/scripts".source = ../hypr/scripts;
-  xdg.configFile."quickshell".source = ../quickshell;
+  xdg.configFile."quickshell".source = theme.renderDir "quickshell-config" ../quickshell;
 
   xdg.mimeApps = {
     enable = true;
@@ -128,46 +127,24 @@ in
 
       colors = {
         primary = {
-          background = "#160c0e";
-          foreground = "#f0e4e0";
+          background = colors.surface;
+          foreground = colors.text;
         };
         cursor = {
-          text = "#160c0e";
-          cursor = "#e5344a";
+          text = colors.surface;
+          cursor = colors.accent;
         };
-        normal = {
-          black = "#0b0607";
-          red = "#e5344a";
-          green = "#8fb573";
-          yellow = "#e8b45a";
-          blue = "#8a94c8";
-          magenta = "#c77ba8";
-          cyan = "#8fb5ae";
-          white = "#a9878a";
-        };
-        bright = {
-          black = "#6b474c";
-          red = "#ff7b7f";
-          green = "#abcb92";
-          yellow = "#f2cc85";
-          blue = "#a9b2de";
-          magenta = "#dda3c4";
-          cyan = "#aed0c9";
-          white = "#f0e4e0";
-        };
+        normal = hex theme.ansi.normal;
+        bright = hex theme.ansi.bright;
       };
     };
   };
 
   programs.hyprlock = {
     enable = true;
-    # hyprlock.conf is read in verbatim and can't interpolate anything itself,
-    # so it carries an @wallpaper@ placeholder that's filled in here. Without
-    # this it pointed at ~/Pictures/wallpapers, which doesn't exist on a fresh
-    # install -- the lock screen just came up with no background.
-    extraConfig = builtins.replaceStrings [ "@wallpaper@" ] [ wallpaper ] (
-      builtins.readFile ../hypr/hyprlock.conf
-    );
+    # The background is a placeholder like the colors, so the lock screen always
+    # uses the active theme's wallpaper from the store.
+    extraConfig = theme.renderFile ../hypr/hyprlock.conf;
   };
 
   programs.rofi = {
@@ -180,7 +157,7 @@ in
     extraConfig = {
       show-icons = true;
     };
-    theme = ../rofi/theme.rasi;
+    theme = "${pkgs.writeText "rofi-theme.rasi" (theme.renderFile ../rofi/theme.rasi)}";
   };
 
   services.hyprpaper = {
@@ -189,7 +166,7 @@ in
       splash = false;
       wallpaper = {
         monitor = "";
-        path = wallpaper;
+        path = theme.wallpaper;
         fit_mode = "cover";
       };
     };

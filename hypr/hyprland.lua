@@ -97,7 +97,7 @@ hl.window_rule({ match = { class = "kcm_bluetooth" }, float = true })
 hl.window_rule({
     name  = "maximize-border",
     match = { fullscreen_state_internal = 1 },
-    border_color = "rgba(f5a623ee)",
+    border_color = "rgba(@attention@ee)",
 })
 
 -- screen recording (toggle: press again to stop and finalize)
@@ -156,9 +156,9 @@ end)
 hl.config({
     general = {
         col = {
-            -- active: full-strength crimson accent; inactive: statusbar's subtle border
-            active_border = "rgba(e5344ae6)",
-            inactive_border = "rgba(f0717c29)",
+            -- active: full-strength accent; inactive: statusbar's subtle border
+            active_border = "rgba(@accent@e6)",
+            inactive_border = "rgba(@accentSoft@29)",
         },
     },
     input = {
