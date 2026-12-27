@@ -15,7 +15,7 @@ function switch-theme
   end
   sudo nixos-rebuild switch
   set_color -f green --bold
-  echo "Theme successfully set to $choice"
+  echo "✅Theme successfully set to '$choice'"
 end
 
 switch-theme
