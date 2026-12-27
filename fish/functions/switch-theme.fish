@@ -16,5 +16,3 @@ function switch-theme
   set_color -f green --bold
   echo "✅Theme successfully set to '$choice'"
 end
-
-switch-theme
