@@ -3,6 +3,7 @@ function switch-theme
     set_color -f red --bold
     echo "This script must be run as root!"
     set_color normal
+    exit 1
   end
 
   set -l themes_dir $DOTFILES/themes
