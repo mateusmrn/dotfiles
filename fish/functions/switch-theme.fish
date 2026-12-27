@@ -10,10 +10,9 @@ function switch-theme
   end
 
   sed -i "s/active = \".*\";/active = \"$choice\";/" $DOTFILES/themes/default.nix
-  if not sudo -n true 2>/dev/null
-    echo "Prompting for password because switching theme requires sudo..."
-  end
   sudo nixos-rebuild switch
+  quickshell kill; quickshell -d
+  tmux source-file ~/.config/tmux/tmux.conf
   set_color -f green --bold
   echo "✅Theme successfully set to '$choice'"
 end
