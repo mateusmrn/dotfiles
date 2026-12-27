@@ -9,8 +9,13 @@ function switch-theme
     return 0
   end
 
-  sed -i 's/active ?= ?".*";$/active = "$choice";/' $DOTFILES/themes/default.nix
+  sed -i "s/active = \".*\";/active = \"$choice\";/" $DOTFILES/themes/default.nix
+  if not sudo -n true 2>/dev/null
+    echo "Prompting for password because switching theme requires sudo..."
+  end
   sudo nixos-rebuild switch
+  set_color -f green --bold
+  echo "Theme successfully set to $choice"
 end
 
 switch-theme
