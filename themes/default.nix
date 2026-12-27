@@ -10,7 +10,7 @@
 # alpha ("#e0@surface@" in QML, "rgba(@accent@e6)" in Hyprland).
 { pkgs }:
 let
-  active = "skyline";
+  active = "ocean";
 
   inherit (pkgs) lib;
   theme = import (./. + "/${active}.nix");
