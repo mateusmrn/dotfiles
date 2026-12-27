@@ -9,6 +9,10 @@ map("i", "jk", "<ESC>")
 
 map("n", "<C-d>", "<cmd> NvimTreeToggle <cr>", { desc = "Toggle file tree" })
 
+-- Mappings aren't recursive, so J gets the built-in <C-d>, not the toggle above.
+map("n", "J", "<C-d>", { desc = "Scroll half page down" })
+map("n", "K", "<C-u>", { desc = "Scroll half page up" })
+
 map("n", "<leader>tb", function()
   require("gitsigns").toggle_current_line_blame()
 end, { desc = "Toggle git blame for current line" })
