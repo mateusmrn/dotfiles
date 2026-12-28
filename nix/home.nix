@@ -12,6 +12,7 @@ in
     # nixfmt-formatted and there is otherwise no way to format a .nix file
     # outside the editor.
     pkgs.nixfmt
+    pkgs.fastfetch
   ];
 
   # Neovim's formatter binaries live in extraPackages rather than
