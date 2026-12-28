@@ -180,6 +180,7 @@ in
       # prereleases. Declaring the tool here is all Nix can do; fetching it is
       # a runtime step (`mise install`).
       tools.python = "3";
+      tools.mise = "0.13";
 
       settings.python = {
         # mise's built-in default on this platform is compile = true, which
