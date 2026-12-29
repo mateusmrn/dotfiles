@@ -180,6 +180,7 @@ in
       # the same version as `python@latest` (3.15.2 today) since mise skips
       # prereleases. Declaring the tool here is all Nix can do; fetching it is
       # a runtime step (`mise install`).
+      tools.node = "lts";
       tools.python = "3";
       tools.uv = "0.13";
 
@@ -189,6 +190,10 @@ in
         # C toolchain plus openssl/zlib/sqlite/readline headers. Take the
         # precompiled python-build-standalone distributions instead -- those are
         # ordinary FHS binaries, which is why flake.nix enables nix-ld.
+        compile = false;
+      };
+
+      settings.node = {
         compile = false;
       };
     };
