@@ -13,6 +13,7 @@ in
     # outside the editor.
     pkgs.nixfmt
     pkgs.fastfetch
+    pkgs.gnumake
   ];
 
   # Neovim's formatter binaries live in extraPackages rather than
