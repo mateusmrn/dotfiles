@@ -217,6 +217,16 @@ in
           updates_disabled = true;
           default_area = "navbar";
         };
+        # Markdown Viewer. Force-installing is what grants it file:///*; a
+        # normal install doesn't, and about:addons has no switch for it. The
+        # grant only happens on a fresh install, so remove any existing copy
+        # first. "Access local files on your computer" is still set by hand.
+        "markdown-viewer@outofindex.com" = {
+          install_url = "https://addons.mozilla.org/firefox/downloads/file/4186249/markdown_viewer_chrome-5.2.2.xpi";
+          installation_mode = "force_installed";
+          updates_disabled = true;
+          default_area = "navbar";
+        };
       };
 
       # Dark UI chrome, and advertise prefers-color-scheme: dark to pages.
