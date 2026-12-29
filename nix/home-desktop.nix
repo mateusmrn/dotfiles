@@ -217,15 +217,6 @@ in
           updates_disabled = true;
           default_area = "navbar";
         };
-        # Markdown Viewer. Installing by policy is what grants it file:///*,
-        # which about:addons has no switch for. "Access local files on your
-        # computer" still has to be turned on there by hand.
-        "markdown-viewer@outofindex.com" = {
-          install_url = "https://addons.mozilla.org/firefox/downloads/file/4186249/markdown_viewer_chrome-5.2.2.xpi";
-          installation_mode = "force_installed";
-          updates_disabled = true;
-          default_area = "navbar";
-        };
       };
 
       # Dark UI chrome, and advertise prefers-color-scheme: dark to pages.
