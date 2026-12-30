@@ -15,7 +15,6 @@ in
     pkgs.fastfetch
     pkgs.gnumake
     pkgs.jq
-    pkgs.doctl
   ];
 
   # Neovim's formatter binaries live in extraPackages rather than
