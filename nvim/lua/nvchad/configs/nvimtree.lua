@@ -16,7 +16,7 @@ end
 
 return {
   on_attach = on_attach,
-  filters = { dotfiles = false },
+  filters = { dotfiles = false, git_ignored = false },
   disable_netrw = true,
   hijack_cursor = true,
   sync_root_with_cwd = true,
